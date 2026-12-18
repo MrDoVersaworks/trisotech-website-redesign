@@ -102,7 +102,8 @@ export default function Home() {
       <AnimatePresence>{mobileOpen && <motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}><button onClick={() => scrollTo("platform")}>Platform</button><button onClick={() => scrollTo("solutions")}>Solutions</button><button onClick={() => scrollTo("industries")}>Industries</button><button onClick={() => scrollTo("insight")}>Resources</button><button onClick={() => scrollTo("company")}>Company</button><a href="https://www.trisotech.com/contact/">Request a demo <ArrowUpRight size={14}/></a></motion.nav>}</AnimatePresence>
     </header>
 
-    <motion.section className="hero" initial="hidden" animate="show" variants={{hidden:{opacity:0},show:{opacity:1,transition:{staggerChildren:.12,delayChildren:.12}}}}>\n      <motion.div className="hero-ambient" aria-hidden="true" initial={{opacity:0,scale:.92}} animate={{opacity:1,scale:1}} transition={{duration:1.1,ease:"easeOut"}}/>
+    <motion.section className="hero" initial="hidden" animate="show" variants={{hidden:{opacity:0},show:{opacity:1,transition:{staggerChildren:.12,delayChildren:.12}}}}>
+      <motion.div className="hero-ambient" aria-hidden="true" initial={{opacity:0,scale:.92}} animate={{opacity:1,scale:1}} transition={{duration:1.1,ease:"easeOut"}}/>
       <motion.div className="hero-copy" variants={{hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.7,ease:[.22,1,.36,1]}}}}>
         <div className="eyebrow hero-eyebrow"><span className="eyebrow-line"/> DECISION-CENTRIC ORCHESTRATION FOR THE ENTERPRISE</div>
         <h1>Bring decisions, workflows<br/>and AI <em>into alignment.</em></h1>
@@ -112,7 +113,7 @@ export default function Home() {
       </div>
       <div className="hero-visual"><NetworkArtwork/><div className="hero-side-note">A CONNECTED MODEL<br/>FOR COMPLEX OPERATIONS <ArrowDownRight size={15}/></div></div>
       <div className="hero-index"><span>01 / 04</span><span>DECISIONS · PROCESSES · GOVERNANCE</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
+    </motion.section>
 
     <section className="trust-strip" aria-label="Open standards"><span className="trust-label">GROUNDED IN OPEN STANDARDS</span><div className="standard-list"><span><b>BPMN</b><small>Process</small></span><span><b>DMN</b><small>Decisions</small></span><span><b>CMMN</b><small>Cases</small></span><span><b>SDMN</b><small>Shared meaning</small></span><span><b>FHIR</b><small>Healthcare data</small></span></div><a href="https://www.trisotech.com/solutions/">Explore the standards <ArrowUpRight size={14}/></a></section>
 
