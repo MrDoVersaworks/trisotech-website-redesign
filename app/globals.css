@@ -142,3 +142,44 @@ h1 em,h2 em{
  .industry-text{padding:30px 24px}
  .closing-cta{padding:40px 6%}
 }
+
+
+/* Motion language: restrained, continuous, purposeful */
+.scroll-progress{position:fixed;inset:0 auto auto 0;height:2px;width:100%;background:#c47b59;transform-origin:0 50%;z-index:100}
+.hero{isolation:isolate}
+.hero-ambient{position:absolute;z-index:-1;right:1%;top:8%;width:48vw;height:48vw;max-width:660px;max-height:660px;border-radius:50%;background:radial-gradient(circle,rgba(181,207,190,.22),rgba(181,207,190,.07) 42%,transparent 70%);pointer-events:none}
+.hero h1{animation:heroTextIn .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes heroTextIn{from{opacity:0;transform:translateY(18px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.art-lines path{stroke-dasharray:7 8;animation:flowLine 18s linear infinite}
+.art-lines path:nth-child(even){animation-direction:reverse}
+@keyframes flowLine{to{stroke-dashoffset:-300}}
+.node{animation:nodeFloat 6s ease-in-out infinite}
+.node-process{animation-delay:-1.3s}.node-case{animation-delay:-2.2s}.node-ai{animation-delay:-3.1s}.node-outcome{animation-delay:-4s}
+@keyframes nodeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.live-dot{animation:livePulse 2.2s ease-out infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 #4a9b7755}70%{box-shadow:0 0 0 8px #4a9b7700}100%{box-shadow:0 0 0 0 #4a9b7700}}
+.art-signal{display:flex;align-items:center;gap:7px;color:#4c806e}
+.art-signal i{width:5px;height:5px;border-radius:50%;background:#4c9c7a;box-shadow:0 0 0 3px #4c9c7a20}
+.stage-visual{perspective:900px}
+.stage-orbit{animation:orbitDrift 18s ease-in-out infinite alternate}
+.orbit-two{animation-duration:23s;animation-direction:alternate-reverse}
+@keyframes orbitDrift{from{transform:rotate(-22deg) scale(.97)}to{transform:rotate(-12deg) scale(1.04)}}
+.stage-visual-scan{position:absolute;width:250px;height:250px;border-radius:50%;border:1px solid #a1c5b055;opacity:.5;animation:scanPulse 5s ease-out infinite}
+@keyframes scanPulse{0%{transform:scale(.55);opacity:0}25%{opacity:.35}100%{transform:scale(1.6);opacity:0}}
+.stage-core{animation:coreBreathe 5s ease-in-out infinite}
+@keyframes coreBreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.industry-art-grid{animation:gridPan 24s linear infinite}
+@keyframes gridPan{to{background-position:24px 24px}}
+.industry-icon{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.industry-detail:hover .industry-icon{transform:rotate(-7deg) scale(1.04)}
+.principle-card{overflow:hidden}
+.principle-card:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:#347b6d;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.principle-card:hover:after{transform:scaleX(1)}
+.button{transition:transform .25s,background .25s,border-color .25s}
+.button:hover{transform:translateY(-2px)}
+.site-header{transition:box-shadow .3s}
+.site-header:has(.mega-menu){box-shadow:0 16px 32px rgba(20,41,39,.08)}
+@media(prefers-reduced-motion:reduce){
+ .node,.art-lines path,.stage-orbit,.stage-core,.stage-visual-scan,.industry-art-grid,.live-dot,.hero h1{animation:none!important}
+ .scroll-progress{display:none}
+}
