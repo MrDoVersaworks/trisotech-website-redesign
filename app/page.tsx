@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Activity, ShieldCheck, Workflow,
   Network, Stethoscope, Landmark, Building2, ChevronDown, Menu, X, Check,
@@ -33,13 +33,19 @@ const faqs = [
   ["Can Trisotech work with existing systems?", "The platform is designed to integrate with enterprise environments through APIs and connectors. The right integration approach depends on your architecture and use case."],
 ];
 
+function ScrollProgress() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
+  return <motion.div className="scroll-progress" style={{ scaleX }} />;
+}
+
 function BrandMark() {
   return <a className="brand" href="#" aria-label="Trisotech home"><span className="brand-symbol"><i/><i/><i/><i/><b/></span><span className="brand-word">trisotech<span>®</span></span></a>;
 }
 
 function NetworkArtwork() {
   return <div className="network-art" aria-label="Illustration of connected decisions and workflows">
-    <div className="art-topline"><span className="live-dot"/> OPERATIONAL MODEL <span className="art-code">MODEL / 04</span></div>
+    <div className="art-topline"><span className="live-dot"/> LIVE SYSTEM MAP <span className="art-code">MODEL / 04</span></div>
     <svg className="art-lines" viewBox="0 0 640 470" fill="none" aria-hidden="true">
       <path d="M118 135 C205 135 205 220 290 220 S390 108 490 108" />
       <path d="M118 135 C200 135 205 340 300 340 S400 270 490 270" />
@@ -56,7 +62,7 @@ function NetworkArtwork() {
     <div className="node node-case"><span className="node-icon orange"><Layers3 size={17}/></span><div><small>CASE</small><strong>Exception handling</strong><em>CMMN · adaptive</em></div></div>
     <div className="node node-ai"><span className="node-icon dark"><Sparkles size={17}/></span><div><small>GOVERNED AI</small><strong>Document extraction</strong><em>Human verified</em></div></div>
     <div className="node node-outcome"><span className="outcome-check"><Check size={17}/></span><div><small>OUTCOME</small><strong>Decision recorded</strong><em>Traceable · auditable</em></div></div>
-    <div className="art-caption"><span>01—05</span><span>CONNECTED OPERATIONAL LOGIC</span></div>
+    <div className="art-caption"><span>01—05</span><span>CONNECTED OPERATIONAL LOGIC</span><span className="art-signal">SIGNAL ACTIVE <i/></span></div>
     <div className="art-stamp"><span>TRISOTECH</span><strong>Clarity<br/>by design.</strong></div>
   </div>;
 }
@@ -96,8 +102,8 @@ export default function Home() {
       <AnimatePresence>{mobileOpen && <motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}><button onClick={() => scrollTo("platform")}>Platform</button><button onClick={() => scrollTo("solutions")}>Solutions</button><button onClick={() => scrollTo("industries")}>Industries</button><button onClick={() => scrollTo("insight")}>Resources</button><button onClick={() => scrollTo("company")}>Company</button><a href="https://www.trisotech.com/contact/">Request a demo <ArrowUpRight size={14}/></a></motion.nav>}</AnimatePresence>
     </header>
 
-    <section className="hero">
-      <div className="hero-copy">
+    <motion.section className="hero" initial="hidden" animate="show" variants={{hidden:{opacity:0},show:{opacity:1,transition:{staggerChildren:.12,delayChildren:.12}}}}>\n      <motion.div className="hero-ambient" aria-hidden="true" initial={{opacity:0,scale:.92}} animate={{opacity:1,scale:1}} transition={{duration:1.1,ease:"easeOut"}}/>
+      <motion.div className="hero-copy" variants={{hidden:{opacity:0,y:24},show:{opacity:1,y:0,transition:{duration:.7,ease:[.22,1,.36,1]}}}}>
         <div className="eyebrow hero-eyebrow"><span className="eyebrow-line"/> DECISION-CENTRIC ORCHESTRATION FOR THE ENTERPRISE</div>
         <h1>Bring decisions, workflows<br/>and AI <em>into alignment.</em></h1>
         <p className="hero-lede">Make operational logic visible. Coordinate work across people and systems. Apply AI within clear boundaries. One connected approach for organisations where consistency, traceability and control matter.</p>
@@ -121,7 +127,7 @@ export default function Home() {
         <div className="section-kicker light"><span>02</span><i/> THE PLATFORM</div>
         <div className="platform-heading"><h2>One model.<br/><em>Four connected moves.</em></h2><p>From the first model to continuous improvement, every stage informs the next. The result: operational logic that can be understood, executed, governed and improved.</p></div>
         <div className="stage-tabs" role="tablist" aria-label="Platform stages">{stages.map((s,i)=><button key={s.label} role="tab" aria-selected={activeStage===i} className={activeStage===i?"stage-tab selected":"stage-tab"} onClick={() => setActiveStage(i)}><span>0{i+1}</span>{s.label}<ArrowUpRight size={14}/></button>)}</div>
-        <div className="stage-content" role="tabpanel"><div className="stage-copy"><span className="stage-number">0{activeStage+1} <i/> 04</span><h3>{stages[activeStage].title}</h3><p>{stages[activeStage].text}</p><span className="stage-detail">{stages[activeStage].detail}</span></div><div className="stage-visual"><div className="stage-orbit orbit-one"/><div className="stage-orbit orbit-two"/><div className="stage-core"><ActiveStageIcon size={34} strokeWidth={1.2}/></div><span className="orbit-label orbit-a">EXPLICIT LOGIC</span><span className="orbit-label orbit-b">SHARED CONTEXT</span><span className="orbit-label orbit-c">VISIBLE OUTCOMES</span><span className="orbit-label orbit-d">CONTINUOUS LEARNING</span></div></div>
+        <div className="stage-content" role="tabpanel"><div className="stage-copy"><span className="stage-number">0{activeStage+1} <i/> 04</span><h3>{stages[activeStage].title}</h3><p>{stages[activeStage].text}</p><span className="stage-detail">{stages[activeStage].detail}</span></div><div className="stage-visual"><div className="stage-visual-scan"/> <div className="stage-orbit orbit-one"/><div className="stage-orbit orbit-two"/><div className="stage-core"><ActiveStageIcon size={34} strokeWidth={1.2}/></div><span className="orbit-label orbit-a">EXPLICIT LOGIC</span><span className="orbit-label orbit-b">SHARED CONTEXT</span><span className="orbit-label orbit-c">VISIBLE OUTCOMES</span><span className="orbit-label orbit-d">CONTINUOUS LEARNING</span></div></div>
         <div className="platform-foot"><span>BUILT ON BPM+ OPEN STANDARDS</span><span>MODEL → ORCHESTRATE → GOVERN → OPTIMIZE</span><a href="https://www.trisotech.com/product/">See the Digital Enterprise Suite <ArrowUpRight size={14}/></a></div>
       </div>
     </section>
