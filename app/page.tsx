@@ -68,7 +68,10 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const ActiveStageIcon = stages[activeStage].icon;\n  const ActiveIndustryIcon = industries[activeIndustry].icon;\n\n  const scrollTo = (id: string) => {
+  const ActiveStageIcon = stages[activeStage].icon;
+  const ActiveIndustryIcon = industries[activeIndustry].icon;
+
+  const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     setMobileOpen(false); setMenuOpen(false);
   };
