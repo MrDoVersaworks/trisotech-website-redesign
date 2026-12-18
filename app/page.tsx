@@ -98,14 +98,14 @@ export default function Home() {
 
     <section className="hero">
       <div className="hero-copy">
-        <div className="eyebrow hero-eyebrow"><span className="eyebrow-line"/> THE GOVERNANCE LAYER FOR COMPLEX OPERATIONS</div>
-        <h1>Make complexity<br/><em>governable.</em></h1>
-        <p className="hero-lede">Explicit decisions. Predictable workflows. Governed AI. Bring people, systems and intelligent automation together—with the clarity and control critical operations demand.</p>
-        <div className="hero-ctas"><a className="button button-dark" href="https://www.trisotech.com/contact/">See what’s possible <ArrowUpRight size={16}/></a><button className="button button-quiet" onClick={() => scrollTo("platform")}><span className="play-icon"><Play size={11} fill="currentColor"/></span> Explore the platform</button></div>
-        <div className="hero-proof"><div className="proof-avatars"><span>D</span><span>H</span><span>F</span></div><p><strong>Built for high-accountability environments</strong><br/>Where every decision has consequences.</p></div>
+        <div className="eyebrow hero-eyebrow"><span className="eyebrow-line"/> DECISION-CENTRIC ORCHESTRATION FOR THE ENTERPRISE</div>
+        <h1>Bring decisions, workflows<br/>and AI <em>into alignment.</em></h1>
+        <p className="hero-lede">Make operational logic visible. Coordinate work across people and systems. Apply AI within clear boundaries. One connected approach for organisations where consistency, traceability and control matter.</p>
+        <div className="hero-ctas"><a className="button button-dark" href="https://www.trisotech.com/contact/">Explore the platform <ArrowUpRight size={16}/></a><button className="button button-quiet" onClick={() => scrollTo("platform")}><span className="play-icon"><Play size={11} fill="currentColor"/></span> Explore the platform</button></div>
+        <div className="hero-proof"><span className="proof-label">THE OPERATING MODEL</span><div className="proof-capabilities"><span>Decision logic</span><i/><span>Process orchestration</span><i/><span>Governed AI</span></div></div>
       </div>
-      <div className="hero-visual"><NetworkArtwork/><div className="hero-side-note">A SHARED LANGUAGE<br/>FOR BETTER OUTCOMES <ArrowDownRight size={15}/></div></div>
-      <div className="hero-index"><span>01 / 04</span><span>THE OPERATING MODEL, REIMAGINED</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div className="hero-visual"><NetworkArtwork/><div className="hero-side-note">A CONNECTED MODEL<br/>FOR COMPLEX OPERATIONS <ArrowDownRight size={15}/></div></div>
+      <div className="hero-index"><span>01 / 04</span><span>DECISIONS · PROCESSES · GOVERNANCE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </section>
 
     <section className="trust-strip" aria-label="Open standards"><span className="trust-label">GROUNDED IN OPEN STANDARDS</span><div className="standard-list"><span><b>BPMN</b><small>Process</small></span><span><b>DMN</b><small>Decisions</small></span><span><b>CMMN</b><small>Cases</small></span><span><b>SDMN</b><small>Shared meaning</small></span><span><b>FHIR</b><small>Healthcare data</small></span></div><a href="https://www.trisotech.com/solutions/">Explore the standards <ArrowUpRight size={14}/></a></section>
