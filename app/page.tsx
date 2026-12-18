@@ -110,7 +110,7 @@ export default function Home() {
         <p className="hero-lede">Make operational logic visible. Coordinate work across people and systems. Apply AI within clear boundaries. One connected approach for organisations where consistency, traceability and control matter.</p>
         <div className="hero-ctas"><a className="button button-dark" href="https://www.trisotech.com/contact/">Explore the platform <ArrowUpRight size={16}/></a><button className="button button-quiet" onClick={() => scrollTo("platform")}><span className="play-icon"><Play size={11} fill="currentColor"/></span> Explore the platform</button></div>
         <div className="hero-proof"><span className="proof-label">THE OPERATING MODEL</span><div className="proof-capabilities"><span>Decision logic</span><i/><span>Process orchestration</span><i/><span>Governed AI</span></div></div>
-      </div>
+      </motion.div>
       <div className="hero-visual"><NetworkArtwork/><div className="hero-side-note">A CONNECTED MODEL<br/>FOR COMPLEX OPERATIONS <ArrowDownRight size={15}/></div></div>
       <div className="hero-index"><span>01 / 04</span><span>DECISIONS · PROCESSES · GOVERNANCE</span><span>SCROLL TO EXPLORE ↓</span></div>
     </motion.section>
